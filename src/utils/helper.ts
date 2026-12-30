@@ -24,7 +24,7 @@ export const DataConverter = ({ status, data, message, isNeedPagination = false 
         meta: {
             status: status,
             message: message ,
-            isSuccess : Boolean(status)
+            isSuccess : status === 200
         }
     }
     return results
