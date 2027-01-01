@@ -5,11 +5,14 @@ export const createUserDataSchema = z.object({
   username: z.string().trim().min(1, "Username is required"),
   password: z.string().min(8, "Password must be at least 8 characters"),
 });
+export const loginSchema = z.object({
+  username: z.string().trim().min(1, "Username is required"),
+  password: z.string().min(1, "Password is required"),
+});
 
 export const updateUserBodySchema = z.object({
   name: z.string().trim().min(1).optional(),
-  username: z.string().trim().min(1).optional(),
-  role: z.enum(["OWNER", "STAFF"]).optional()
+  username: z.string().trim().min(1).optional()
 });
 
 export const createUserSchema = createUserDataSchema.extend({
@@ -39,4 +42,5 @@ export type DataCreateUsers = z.infer<typeof createUserDataSchema>;
 export type DataGetUsers = z.infer<typeof getUserQuerySchema>;
 export type DataGetUsersById = z.infer<typeof getUserParamsSchema>;
 export type DataUpdateUsers = z.infer<typeof updateUserBodySchema> & z.infer<typeof getUserParamsSchema> 
+export type DataLogin = z.infer<typeof loginSchema> 
 

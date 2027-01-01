@@ -180,7 +180,6 @@ export const modalUpdateUser = async (dataUpdateUsers: DataUpdateUsers): Promise
   const newDataUsers = {
   ...(dataUpdateUsers.name !== undefined && { name: dataUpdateUsers.name }),
   ...(dataUpdateUsers.username !== undefined && { username: dataUpdateUsers.username }),
-  ...(dataUpdateUsers.role !== undefined && { role: dataUpdateUsers.role }),
 };
   const existingUser = await prisma.users.findFirst({
     where: {
