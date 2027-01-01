@@ -26,8 +26,8 @@ export const createUser = async (
       return;
     }
 
-    const { name, username, password } = validation.data;
-    const dataCreateUsers = await modelCreateUser({ name , username, password })
+    const { name, username, password , isOwner } = validation.data;
+    const dataCreateUsers = await modelCreateUser({ name , username, password , isOwner });
     
     res.status(dataCreateUsers.status).json(DataConverter(dataCreateUsers))
   }

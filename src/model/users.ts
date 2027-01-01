@@ -37,6 +37,7 @@ export const modelCreateUser = async (dataCreateUsers: DataCreateUsers): Promise
         name: validatedData.name,
         username: validatedData.username,
         password: await bcrypt.hash(validatedData.password, 10),
+        role : validatedData.isOwner ? "OWNER" : "STAFF"
       }
     })
     const { password: _password, ...dataResponse } = createUsers  

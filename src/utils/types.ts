@@ -4,6 +4,10 @@ export const createUserDataSchema = z.object({
   name: z.string().trim().min(1, "Name is required"),
   username: z.string().trim().min(1, "Username is required"),
   password: z.string().min(8, "Password must be at least 8 characters"),
+  isOwner : z.union([
+        z.boolean(),
+        z.string().transform((v) => v === "true")
+    ]).optional()
 });
 export const loginSchema = z.object({
   username: z.string().trim().min(1, "Username is required"),
